@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tu pedido está en camino - Centro Constructor</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700;1,800&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #e0e0e0;
+      font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+      padding: 24px 0 48px;
+    }
+
+    .email-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #2373e8;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background-color: #1a5fd4;
+      display: flex; align-items: stretch;
+      min-height: 88px; overflow: hidden;
+    }
+    .header-logo-cell { padding: 20px 28px; flex: 1; display: flex; align-items: center; }
+    .logo-box { display: flex; align-items: center; gap: 10px; }
+    .logo-badge {
+      width: 46px; height: 46px; background: white; border-radius: 7px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .logo-text { color: white; font-size: 13.5px; font-weight: 800; line-height: 1.25; letter-spacing: 0.6px; text-transform: uppercase; }
+    .header-photo { width: 210px; flex-shrink: 0; position: relative; overflow: hidden; }
+    .header-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+    .header-photo::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to right, #1a5fd4 0%, transparent 50%); z-index: 1;
+    }
+
+    /* ── BANNER NARANJA ── */
+    .banner {
+      background-color: #f55a00;
+      padding: 26px 32px 26px 34px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .banner-text .greeting { color: white; font-size: 21px; font-weight: 600; margin-bottom: 3px; }
+    .banner-text .greeting strong { font-weight: 800; }
+    .banner-text .title { color: white; font-size: 30px; font-weight: 800; line-height: 1.1; margin-bottom: 10px; }
+    .banner-text .title em { font-style: italic; font-weight: 700; }
+    .banner-text .order-num { color: white; font-size: 15px; font-weight: 600; }
+    .banner-text .order-num strong { font-weight: 800; }
+
+    /* ── FICHA BLANCA ──
+       padding-top: 24px  → banda azul visible entre el banner y la ficha blanca
+       border-radius: 0 0 78px 0  → curva SOLO esquina inferior-derecha
+    */
+    .ficha-outer { padding: 24px 28px 0; }
+    .ficha-white {
+      background-color: white;
+      padding: 36px 26px 40px;
+      border-radius: 0 0 78px 0;
+      text-align: center;
+    }
+
+    /* Progress Bar */
+    .progress-wrap { display: flex; align-items: flex-start; justify-content: center; margin-bottom: 30px; }
+    .prog-step { display: flex; flex-direction: column; align-items: center; gap: 7px; min-width: 90px; }
+    .prog-dot { width: 18px; height: 18px; border-radius: 50%; border: 3px solid #f55a00; background: white; flex-shrink: 0; }
+    .prog-dot.active { background: #f55a00; }
+    .prog-label { font-size: 9.5px; color: #777; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+    .prog-label.active { color: #222; font-weight: 800; }
+    .prog-line-wrap { flex: 1; padding-top: 7px; }
+    .prog-line { height: 3px; background-color: #f55a00; }
+
+    .ficha-subtitle { font-size: 17px; font-weight: 800; font-style: italic; color: #1a1a1a; margin-bottom: 14px; line-height: 1.35; }
+    .ficha-body { font-size: 13.5px; color: #666; line-height: 1.7; }
+    .address-block { text-align: left; margin: 22px 0; font-size: 13.5px; color: #444; line-height: 1.9; }
+    .address-block strong { color: #111; font-weight: 700; }
+
+    .btn-orange {
+      display: inline-block; background-color: #f55a00; color: white; text-decoration: none;
+      padding: 15px 34px; border-radius: 10px; font-size: 15px; font-weight: 700; margin: 20px 0 30px;
+    }
+
+    /* Dispatch */
+    .dispatch-section { display: flex; align-items: center; gap: 14px; border-top: 1px solid #efefef; padding-top: 22px; }
+    .dispatch-label { border-left: 4px solid #2373e8; padding-left: 12px; font-size: 12.5px; font-weight: 600; color: #333; line-height: 1.5; flex: 1; text-align: left; }
+    .dispatch-label em { font-style: italic; font-weight: 700; }
+    .dispatch-icons { display: flex; gap: 14px; align-items: flex-start; }
+    .dispatch-icon-item { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 68px; }
+    .dispatch-icon-item span { font-size: 8px; font-weight: 800; color: #333; text-align: center; line-height: 1.35; text-transform: uppercase; letter-spacing: 0.2px; }
+
+    /* Benefits */
+    .benefits { padding: 26px 35px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .benefit-item { display: flex; align-items: center; gap: 12px; color: white; font-size: 10.5px; line-height: 1.45; }
+    .benefit-item strong { font-size: 11.5px; font-weight: 800; display: block; letter-spacing: 0.2px; }
+    .benefit-icon-wrap { flex-shrink: 0; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
+
+    /* Contact */
+    .contact-card { background-color: white; border-radius: 16px; margin: 0 28px 30px; padding: 20px 22px; display: flex; align-items: center; gap: 12px; }
+    .contact-icon-24 { background-color: #f55a00; color: white; font-size: 12px; font-weight: 800; border-radius: 50%; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; letter-spacing: -0.5px; }
+    .contact-left { flex: 1; }
+    .contact-title { font-size: 17px; font-weight: 800; color: #2373e8; margin-bottom: 3px; }
+    .contact-sub { font-size: 11.5px; color: #555; line-height: 1.75; }
+    .contact-sub em { font-style: italic; color: #888; }
+    .contact-sub a { color: #f55a00; text-decoration: none; font-weight: 700; display: block; }
+    .contact-sub .web { color: #2373e8 !important; font-size: 10.5px; font-weight: 600; }
+    .social-icons { display: flex; gap: 7px; align-items: center; flex-shrink: 0; }
+    .social-circle { width: 36px; height: 36px; border-radius: 50%; background-color: #f55a00; display: flex; align-items: center; justify-content: center; }
+
+    /* Footer */
+    .footer { background-color: #ebebeb; text-align: center; padding: 16px 28px; font-size: 9px; color: #888; line-height: 1.85; }
+    .footer a { color: #2373e8; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+<div class="email-wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-logo-cell">
+      <div class="logo-box">
+        <div class="logo-badge">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+            <path d="M24 9C21.8 6.3 18.6 4.5 15 4.5C8.65 4.5 3.5 9.65 3.5 16C3.5 22.35 8.65 27.5 15 27.5C18.6 27.5 21.8 25.7 24 23" stroke="#2373e8" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="15" cy="16" r="2.8" fill="#2373e8"/>
+          </svg>
+        </div>
+        <div class="logo-text">Centro<br>Constructor</div>
+      </div>
+    </div>
+    <div class="header-photo">
+      <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400&q=80" alt="Construcción">
+    </div>
+  </div>
+
+  <!-- BANNER -->
+  <div class="banner">
+    <div class="banner-text">
+      <div class="greeting">Hola <strong>Juan</strong></div>
+      <div class="title">¡Tu <em>pedido</em> está <em>en camino</em>!</div>
+      <div class="order-num">N° de Orden: <strong>00000001</strong></div>
+    </div>
+    <div>
+      <svg width="88" height="88" viewBox="0 0 88 88" fill="none">
+        <circle cx="44" cy="44" r="42" fill="white" fill-opacity="0.22" stroke="white" stroke-width="2"/>
+        <rect x="10" y="30" width="40" height="24" rx="3" fill="white"/>
+        <path d="M50 37 L50 54 L74 54 L74 45 L64 37 Z" fill="white"/>
+        <path d="M54 39.5 L54 47 L71 47 L71 44.5 L63 39.5 Z" fill="#f55a00" opacity="0.85"/>
+        <circle cx="24" cy="57" r="6.5" fill="#f55a00" stroke="white" stroke-width="2"/>
+        <circle cx="24" cy="57" r="2.5" fill="white"/>
+        <circle cx="60" cy="57" r="6.5" fill="#f55a00" stroke="white" stroke-width="2"/>
+        <circle cx="60" cy="57" r="2.5" fill="white"/>
+        <text x="21" y="46" fill="#2373e8" font-size="14" font-weight="900" font-family="Montserrat,Arial">C</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- FICHA BLANCA -->
+  <div class="ficha-outer">
+    <div class="ficha-white">
+
+      <div class="progress-wrap">
+        <div class="prog-step">
+          <div class="prog-dot"></div>
+          <div class="prog-label">En preparación</div>
+        </div>
+        <div class="prog-line-wrap"><div class="prog-line"></div></div>
+        <div class="prog-step">
+          <div class="prog-dot active"></div>
+          <div class="prog-label active">En despacho</div>
+        </div>
+        <div class="prog-line-wrap"><div class="prog-line"></div></div>
+        <div class="prog-step">
+          <div class="prog-dot"></div>
+          <div class="prog-label">Entregado</div>
+        </div>
+      </div>
+
+      <p class="ficha-subtitle">¡Estamos felices de ser parte de tu nuevo proyecto!</p>
+      <p class="ficha-body">Te informamos que tu pedido ya se encuentra en despacho y será entregado pronto por nuestro repartidor.</p>
+
+      <div class="address-block">
+        <strong>Dirección:</strong> Camino internacional 5155, Viña del Mar, Valparaíso, Chile.<br>
+        <strong>Horario:</strong> Entre 14:00 y 16:00hrs
+      </div>
+
+      <a href="#" class="btn-orange">Ver seguimiento de tu pedido</a>
+
+      <div class="dispatch-section">
+        <div class="dispatch-label">Conoce todas nuestras<br><em>opciones de despacho:</em></div>
+        <div class="dispatch-icons">
+
+          <div class="dispatch-icon-item">
+            <svg width="54" height="54" viewBox="0 0 54 54" fill="none">
+              <text x="1" y="14" fill="#f55a00" font-size="13" font-weight="900" font-family="Montserrat,Arial,sans-serif">2X</text>
+              <circle cx="29" cy="34" r="17" stroke="#f55a00" stroke-width="2.8"/>
+              <line x1="29" y1="18.5" x2="29" y2="21.5" stroke="#f55a00" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="29" y1="46.5" x2="29" y2="49.5" stroke="#f55a00" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="13" y1="34" x2="16" y2="34" stroke="#f55a00" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="42" y1="34" x2="45" y2="34" stroke="#f55a00" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="29" y1="34" x2="29" y2="25" stroke="#f55a00" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="29" y1="34" x2="37" y2="34" stroke="#f55a00" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="29" cy="34" r="2.2" fill="#f55a00"/>
+            </svg>
+            <span>ENTREGAS EN<br>2 HORAS</span>
+          </div>
+
+          <div class="dispatch-icon-item">
+            <svg width="54" height="54" viewBox="0 0 54 54" fill="none">
+              <text x="1" y="14" fill="#f55a00" font-size="13" font-weight="900" font-family="Montserrat,Arial,sans-serif">8P</text>
+              <rect x="22" y="13" width="14" height="3.5" rx="1.75" fill="#f55a00"/>
+              <rect x="27.5" y="9" width="3" height="5" rx="1.5" fill="#f55a00"/>
+              <circle cx="29" cy="34" r="16" stroke="#f55a00" stroke-width="2.8"/>
+              <line x1="29" y1="19.5" x2="29" y2="22.5" stroke="#f55a00" stroke-width="2" stroke-linecap="round"/>
+              <line x1="29" y1="34" x2="29" y2="26" stroke="#f55a00" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="29" y1="34" x2="36" y2="34" stroke="#f55a00" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="29" cy="34" r="2.2" fill="#f55a00"/>
+            </svg>
+            <span>8:00 AM EN<br>TU OBRA</span>
+          </div>
+
+          <div class="dispatch-icon-item">
+            <svg width="54" height="54" viewBox="0 0 54 54" fill="none">
+              <rect x="4" y="13" width="36" height="30" rx="4" stroke="#f55a00" stroke-width="2.8"/>
+              <line x1="4" y1="22" x2="40" y2="22" stroke="#f55a00" stroke-width="2.5"/>
+              <line x1="13" y1="9" x2="13" y2="17" stroke="#f55a00" stroke-width="2.8" stroke-linecap="round"/>
+              <line x1="31" y1="9" x2="31" y2="17" stroke="#f55a00" stroke-width="2.8" stroke-linecap="round"/>
+              <rect x="9" y="26" width="6" height="5" rx="1.5" fill="#f55a00"/>
+              <rect x="18" y="26" width="6" height="5" rx="1.5" fill="#f55a00"/>
+              <circle cx="38" cy="40" r="11" fill="white" stroke="#f55a00" stroke-width="2.2"/>
+              <line x1="38" y1="40" x2="38" y2="33.5" stroke="#f55a00" stroke-width="2" stroke-linecap="round"/>
+              <line x1="38" y1="40" x2="44" y2="40" stroke="#f55a00" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="38" cy="40" r="1.8" fill="#f55a00"/>
+            </svg>
+            <span>ENVÍO<br>PROGRAMADO</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BENEFITS -->
+  <div class="benefits">
+    <div class="benefit-item">
+      <div class="benefit-icon-wrap">
+        <svg width="46" height="46" viewBox="0 0 46 46" fill="none">
+          <circle cx="23" cy="23" r="20" stroke="white" stroke-width="2.5"/>
+          <text x="23" y="29" fill="white" font-size="16" font-weight="900" font-family="Montserrat,Arial" text-anchor="middle">10</text>
+        </svg>
+      </div>
+      <div><strong>DEVOLUCIONES</strong>Tienes 10 días*</div>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-icon-wrap">
+        <svg width="52" height="40" viewBox="0 0 52 40" fill="none">
+          <circle cx="8" cy="10" r="7.5" stroke="white" stroke-width="2"/>
+          <text x="8" y="14" fill="white" font-size="8" font-weight="900" font-family="Arial" text-anchor="middle">%</text>
+          <rect x="13" y="12" width="22" height="16" rx="2" stroke="white" stroke-width="2"/>
+          <path d="M35 16 L35 28 L48 28 L48 22 L41 16 Z" stroke="white" stroke-width="2" fill="none"/>
+          <circle cx="20" cy="31" r="4" stroke="white" stroke-width="2"/>
+          <circle cx="41" cy="31" r="4" stroke="white" stroke-width="2"/>
+        </svg>
+      </div>
+      <div><strong>ENVÍO GRATIS V REGIÓN</strong>Compras sobre $200.000*</div>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-icon-wrap">
+        <svg width="50" height="36" viewBox="0 0 50 36" fill="none">
+          <rect x="1" y="4" width="48" height="30" rx="5" stroke="white" stroke-width="2.2"/>
+          <rect x="1" y="12" width="48" height="7" fill="white" fill-opacity="0.25"/>
+          <rect x="6" y="20" width="10" height="7" rx="2" stroke="white" stroke-width="1.8" fill="none"/>
+          <circle cx="34" cy="24" r="2.5" fill="white"/>
+          <circle cx="41" cy="24" r="2.5" fill="white"/>
+        </svg>
+      </div>
+      <div><strong>12 CUOTAS SIN INTERÉS</strong>Con mercado pago*</div>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-icon-wrap">
+        <svg width="40" height="46" viewBox="0 0 40 46" fill="none">
+          <path d="M10 20 L10 14 C10 7.37 14 4 20 4 C26 4 30 7.37 30 14 L30 20" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
+          <rect x="4" y="20" width="32" height="24" rx="5" stroke="white" stroke-width="2.5"/>
+          <text x="20" y="38" fill="white" font-size="16" font-weight="900" font-family="Montserrat,Arial" text-anchor="middle">$</text>
+        </svg>
+      </div>
+      <div><strong>PAGO SEGURO</strong>Tus datos están protegidos*</div>
+    </div>
+  </div>
+
+  <!-- CONTACT CARD -->
+  <div class="contact-card">
+    <div class="contact-icon-24">24H</div>
+    <svg width="34" height="34" viewBox="0 0 34 34" fill="none" style="flex-shrink:0">
+      <circle cx="17" cy="17" r="16" fill="#f55a00"/>
+      <path d="M23 21C22.5 22 21.2 22.9 20 23.1C18.2 23.4 15.5 22.8 12.8 20.2C10.1 17.6 9.4 14.8 9.7 13C9.9 11.8 10.8 10.6 11.8 10.1C12.2 9.9 12.6 10 12.9 10.3L14.5 12.4C14.8 12.8 14.7 13.3 14.4 13.6L13.8 14.2C13.5 14.5 13.4 14.9 13.6 15.3C14.1 16.3 15 17.4 16.2 18.5C17.4 19.6 18.6 20.4 19.7 20.8C20.1 21 20.5 20.9 20.8 20.6L21.4 20C21.7 19.7 22.2 19.6 22.6 19.9L24.7 21.5C25 21.8 25 22.2 23 21Z" fill="white"/>
+    </svg>
+    <div class="contact-left">
+      <div class="contact-title">Contáctanos</div>
+      <div class="contact-sub">
+        ¿Dudas? Escríbenos al <em>chat en línea</em><br>
+        <a href="tel:+56984904753">+569 8490 4753</a>
+        <a href="https://www.centroconstructor.cl" class="web">Descubre más en nuestra página web: www.centroconstructor.cl</a>
+      </div>
+    </div>
+    <div class="social-icons">
+      <div class="social-circle">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+      </div>
+      <div class="social-circle">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/></svg>
+      </div>
+      <div class="social-circle">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    Este mensaje es generado de manera automática, por favor no responda a este correo.<br>
+    Ante consultas, contactar a <a href="mailto:contacto@centroconstructor.cl">contacto@centroconstructor.cl</a><br>
+    Le hemos enviado este correo ya que es canal que dispuso para ser contactado con informaciones de despacho, ofertas, promociones, etc.<br>
+    Nunca envíes tus datos personales de tu cuenta por e-mail.
+  </div>
+
+</div>
+</body>
+</html>
